@@ -1,0 +1,741 @@
+/* ============================================================
+   1. VARIÁVEIS E RESET
+   ============================================================ */
+:root {
+    /* Base escura */
+    --black: #0d0d0f;
+    --dark-1: #141419;
+    --dark-2: #1c1c24;
+    --dark-3: #26262f;
+    --border: #2e2e38;
+
+    /* Dourado */
+    --gold: #c9a961;
+    --gold-light: #ddc07a;
+    --gold-dark: #a88945;
+
+    /* Neutros claros */
+    --white: #ffffff;
+    --gray-light: #f5f5f7;
+    --gray: #8a8a94;
+    --gray-dark: #4a4a52;
+
+    /* Semânticas */
+    --success: #4caf7d;
+    --danger: #d9534f;
+    --warning: #e0a73a;
+    --info: #5b9bd5;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+    /* Raios */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: var(--gray-light);
+    min-height: 100vh;
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   2. NAVBAR - Preto com detalhes dourados
+   ============================================================ */
+.navbar {
+    background: var(--black) !important;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.navbar .container {
+    padding: 0 24px;
+    background: transparent;
+    border-radius: 0;
+    margin: 0;
+    box-shadow: none;
+    max-width: 100%;
+    animation: none;
+}
+
+.navbar-brand {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--gold) !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 0;
+    text-transform: uppercase;
+}
+
+.navbar-brand i {
+    font-size: 1.3rem;
+    color: var(--gold);
+    animation: none;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.3);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23c9a961' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-nav .nav-link {
+    color: #d4d4d8 !important;
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 8px 16px !important;
+    margin: 0 2px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--gold) !important;
+    background: var(--dark-2);
+    transform: none;
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--gold) !important;
+    background: var(--dark-2);
+    border-bottom: 2px solid var(--gold);
+}
+
+.navbar-nav .nav-link i {
+    font-size: 1rem;
+}
+
+/* ============================================================
+   3. CONTAINER PRINCIPAL
+   ============================================================ */
+.container {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e8e8ec;
+    animation: none;
+}
+
+.container h2 {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 1.4rem;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.container h2 i {
+    color: var(--gold-dark);
+}
+
+/* ============================================================
+   4. CARDS
+   ============================================================ */
+.card {
+    border: 1px solid #e8e8ec;
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    transition: var(--transition);
+    overflow: hidden;
+    margin-bottom: 20px;
+    background: #fff;
+}
+
+.card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: #d8d8de;
+}
+
+.card-header {
+    border: none;
+    font-weight: 600;
+    padding: 14px 20px;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid #e8e8ec;
+    background: var(--gray-light);
+    color: #1a1a1a;
+}
+
+.card-header i {
+    margin-right: 8px;
+    color: var(--gold-dark);
+}
+
+.card-header.bg-primary,
+.card-header.bg-info,
+.card-header.bg-dark {
+    background: var(--dark-1) !important;
+    color: var(--gold) !important;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header.bg-primary i,
+.card-header.bg-info i {
+    color: var(--gold);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* Stats Cards */
+.stats-card {
+    border-left: 3px solid var(--gold);
+    background: #fff;
+}
+
+.stats-card::after {
+    display: none;
+}
+
+.stats-card .card-body {
+    padding: 20px;
+}
+
+.stats-card h6 {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.stats-card h2 {
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.75rem;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+}
+
+/* ============================================================
+   5. TABELAS
+   ============================================================ */
+.table-responsive {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: none;
+    border: 1px solid #e8e8ec;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: var(--dark-1);
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    padding: 14px 18px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 14px 18px;
+    vertical-align: middle;
+    border-color: #e8e8ec;
+    color: #2a2a30;
+    font-size: 0.88rem;
+}
+
+.table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background: #fafafa;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================================
+   6. BOTÕES
+   ============================================================ */
+.btn {
+    border-radius: var(--radius-sm);
+    padding: 9px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: var(--transition);
+    font-size: 0.82rem;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: var(--dark-1);
+    color: var(--gold);
+    border: 1px solid var(--border);
+}
+
+.btn-primary:hover {
+    background: var(--black);
+    color: var(--gold-light);
+    border-color: var(--gold-dark);
+}
+
+.btn-success {
+    background: var(--success);
+    color: #fff;
+}
+
+.btn-success:hover {
+    background: #3d9a68;
+    color: #fff;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c23e3a;
+    color: #fff;
+}
+
+.btn-warning {
+    background: var(--warning);
+    color: #fff;
+}
+
+.btn-warning:hover {
+    background: #cc9428;
+    color: #fff;
+}
+
+.btn-info {
+    background: var(--info);
+    color: #fff;
+}
+
+.btn-info:hover {
+    background: #4a88c2;
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #6c6c78;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #5a5a66;
+    color: #fff;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+    color: var(--black);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+}
+
+.btn-lg {
+    padding: 12px 28px;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   7. FORMULÁRIOS
+   ============================================================ */
+.form-control,
+.form-select {
+    border-radius: var(--radius-sm);
+    border: 1px solid #d8d8de;
+    padding: 10px 14px;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    background-color: #fff;
+    color: #1a1a1a;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.15);
+    outline: none;
+}
+
+.form-control-lg {
+    font-size: 1rem;
+    padding: 12px 18px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #2a2a30;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+::placeholder {
+    color: #a8a8b0;
+    font-style: normal;
+    font-size: 0.88rem;
+}
+
+/* ============================================================
+   8. ALERTAS
+   ============================================================ */
+.alert {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    animation: none;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    box-shadow: none;
+    font-size: 0.88rem;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background: #eaf7ef;
+    color: #2d6a47;
+    border-left-color: var(--success);
+}
+
+.alert-danger {
+    background: #fbeceb;
+    color: #992f2b;
+    border-left-color: var(--danger);
+}
+
+.alert .btn-close {
+    filter: none;
+    opacity: 0.5;
+}
+
+.alert .btn-close:hover {
+    opacity: 1;
+}
+
+/* ============================================================
+   9. BADGES
+   ============================================================ */
+.badge {
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.bg-primary {
+    background: var(--dark-1) !important;
+    color: var(--gold) !important;
+}
+
+.bg-success {
+    background: var(--success) !important;
+}
+
+.bg-danger {
+    background: var(--danger) !important;
+}
+
+.bg-info {
+    background: var(--info) !important;
+}
+
+/* ============================================================
+   10. MODAIS
+   ============================================================ */
+.modal-content {
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.modal-header {
+    background: var(--dark-1);
+    color: var(--gold);
+    border: none;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    border-top: 1px solid #e8e8ec;
+    padding: 16px 24px;
+    background: var(--gray-light);
+    gap: 8px;
+}
+
+/* ============================================================
+   11. VAGAS
+   ============================================================ */
+.vaga-livre {
+    background: #fff;
+    border-left: 4px solid var(--success);
+}
+
+.vaga-ocupada {
+    background: #fff;
+    border-left: 4px solid var(--danger);
+}
+
+.vaga-livre h3,
+.vaga-ocupada h3 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #1a1a1a;
+}
+
+/* ============================================================
+   12. RELATÓRIOS
+   ============================================================ */
+.relatorio-card {
+    background: var(--dark-1);
+    color: var(--gold);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.relatorio-card:hover {
+    transform: none;
+    border-color: var(--gold-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.relatorio-card h5 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.relatorio-card h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+    color: var(--gold-light);
+}
+
+/* ============================================================
+   13. TIPOGRAFIA UTILITÁRIA
+   ============================================================ */
+.text-success { color: var(--success) !important; }
+.text-danger { color: var(--danger) !important; }
+.text-primary { color: var(--dark-1) !important; }
+.text-info { color: var(--info) !important; }
+.text-muted { color: var(--gray) !important; }
+
+/* ============================================================
+   14. RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 992px) {
+    .navbar .container {
+        padding: 0 16px;
+    }
+
+    .navbar-nav .nav-link {
+        margin: 2px 0;
+        justify-content: flex-start;
+    }
+
+    .container {
+        margin: 16px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .stats-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .container {
+        padding: 16px;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 14px;
+        border-radius: var(--radius-md);
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .stats-card {
+        margin-bottom: 12px;
+    }
+
+    .relatorio-card h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================================
+   15. SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e8e8ec;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dark-2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-dark);
+}
+
+/* ============================================================
+   16. IMPRESSÃO
+   ============================================================ */
+@media print {
+    .navbar,
+    .btn,
+    .modal,
+    .alert,
+    .navbar-toggler {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .container {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
